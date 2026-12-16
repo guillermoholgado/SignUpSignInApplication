@@ -109,8 +109,8 @@ public class Patient implements Serializable {
     public void setUser(User user) {
         this.user = user;
     }
-    @JsonbTransient
-    @XmlTransient
+    //@JsonbTransient
+    //@XmlTransient
     public Collection<Appointment> getAppointmentCollection() {
         return appointmentCollection;
     }

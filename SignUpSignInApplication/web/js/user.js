@@ -8,6 +8,7 @@ class User{
                 lastName,
                 middleInitial,
                 password,
+                role='patient',
                 state,
                 street){
         this.id=id;
@@ -32,6 +33,7 @@ class User{
                         json.lastName,
                         json.middleInitial,
                         json.password,
+                        json.role ?? 'patient',
                         json.state,
                         json.street);
     }

@@ -147,7 +147,8 @@ public class Appointment implements Serializable {
     public void setActiveSlot(Short activeSlot) {
         this.activeSlot = activeSlot;
     }
-
+    @JsonbTransient
+    @XmlTransient
     public Patient getPatientId() {
         return patientId;
     }
