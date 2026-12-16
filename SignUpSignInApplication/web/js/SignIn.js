@@ -1,40 +1,40 @@
 import { User } from './user.js';
-   
-    /**
-    *@todo: al cargar la página (evento DOMContentLoaded) comprobar si está almacenado 
-    *el email de un usuario en el sessionStorage y cargarlo en el campo email del formulario.
-    */
-    class SignIn {
+
+/**
+ * @todo: al cargar la página (evento DOMContentLoaded) comprobar si está almacenado 
+ * el email de un usuario en el sessionStorage y cargarlo en el campo email del formulario.
+ */
+class SignIn {
     constructor() {
-    // Inicialización de elementos del DOM
-    this.form = document.getElementById('loginForm');
-    this.emailInput = document.getElementById('email');
-    this.passwordInput = document.getElementById('password');
-    this.passwordToggle = document.getElementById('passwordToggle');
-    this.submitButton = this.form?.querySelector('.login-btn');
-    this.cancelButton = document.getElementById('cancelBtn');
-    this.signUpLink = document.getElementById('signUpLink');
+        // Inicialización de elementos del DOM
+        this.form = document.getElementById('loginForm');
+        this.emailInput = document.getElementById('email');
+        this.passwordInput = document.getElementById('password');
+        this.passwordToggle = document.getElementById('passwordToggle');
+        this.submitButton = this.form?.querySelector('.login-btn');
+        this.cancelButton = document.getElementById('cancelBtn');
+        this.signUpLink = document.getElementById('signUpLink');
 
-    this.emailError = document.getElementById('emailError');
-    this.passwordError = document.getElementById('passwordError');
-             
-    // Registro de Event Listeners
-    this.form?.addEventListener('submit', (e) => this.handleSubmit(e));
+        this.emailError = document.getElementById('emailError');
+        this.passwordError = document.getElementById('passwordError');
 
-    this.emailInput?.addEventListener('click', (e) => this.setActiveBackground(e));
-    this.emailInput?.addEventListener('focus', (e) => this.setActiveBackground(e));
-    this.emailInput?.addEventListener('blur', () => this.validateEmail());
-    this.emailInput?.addEventListener('input', () => this.clearError('email'));
+        // Registro de Event Listeners
+        this.form?.addEventListener('submit', (e) => this.handleSubmit(e));
 
-    this.passwordInput?.addEventListener('click', (e) => this.setActiveBackground(e));
-    this.passwordInput?.addEventListener('focus', (e) => this.setActiveBackground(e));
-    this.passwordInput?.addEventListener('blur', () => this.validatePassword());
-    this.passwordInput?.addEventListener('input', () => this.clearError('password'));
+        this.emailInput?.addEventListener('click', (e) => this.setActiveBackground(e));
+        this.emailInput?.addEventListener('focus', (e) => this.setActiveBackground(e));
+        this.emailInput?.addEventListener('blur', () => this.validateEmail());
+        this.emailInput?.addEventListener('input', () => this.clearError('email'));
 
-    this.passwordToggle?.addEventListener('click', (e) => this.togglePassword(e));
-    this.cancelButton?.addEventListener('click', (e) => this.handleCancel(e));
-    this.signUpLink?.addEventListener('click', (e) => this.handleSignUp(e));
-}
+        this.passwordInput?.addEventListener('click', (e) => this.setActiveBackground(e));
+        this.passwordInput?.addEventListener('focus', (e) => this.setActiveBackground(e));
+        this.passwordInput?.addEventListener('blur', () => this.validatePassword());
+        this.passwordInput?.addEventListener('input', () => this.clearError('password'));
+
+        this.passwordToggle?.addEventListener('click', (e) => this.togglePassword(e));
+        this.cancelButton?.addEventListener('click', (e) => this.handleCancel(e));
+        this.signUpLink?.addEventListener('click', (e) => this.handleSignUp(e));
+    }
 
     // Patrón visual: cambia el fondo a blanco (#ffffff) al activar
     setActiveBackground(e) {
@@ -70,7 +70,6 @@ import { User } from './user.js';
 
     // Oculta el mensaje de error del campo indicado ('email' o 'password')
     // y quita el borde rojo del input.
-    
     clearError(field) {
         if (field === 'email') {
             if (this.emailError) this.emailError.style.display = 'none';
@@ -81,20 +80,20 @@ import { User } from './user.js';
         }
     }
 
-   
-   // Control del icono del ojo para ver / ocultar la contraseña
+    // Control del icono del ojo para ver / ocultar la contraseña
     togglePassword() {
-    if (!this.passwordInput) return;
-    const isHidden = this.passwordInput.type === 'password';
-    // Cambia el input: oculta visible, visible oculta
-    this.passwordInput.type = isHidden ? 'text' : 'password';
-    // Si estaba oculta quita la línea (se ve la contraseña)
-    // Si estaba visible pone la línea (se oculta la contraseña)
-    const slash = document.getElementById('eyeSlash');
-    if (slash) {
-        slash.style.display = isHidden ? 'none' : 'inline';
+        if (!this.passwordInput) return;
+        const isHidden = this.passwordInput.type === 'password';
+        // Cambia el input: oculta visible, visible oculta
+        this.passwordInput.type = isHidden ? 'text' : 'password';
+        // Si estaba oculta quita la línea (se ve la contraseña)
+        // Si estaba visible pone la línea (se oculta la contraseña)
+        const slash = document.getElementById('eyeSlash');
+        if (slash) {
+            slash.style.display = isHidden ? 'none' : 'inline';
+        }
     }
-}
+
     // Validación de email
     validateEmail() {
         try {
@@ -105,7 +104,7 @@ import { User } from './user.js';
             if (!email || hasSpaces || !emailRegex.test(email)) {
                 throw new Error('(*) Enter a valid email address (e.g. name@domain.com)<br>(*) Do not enter spaces or invalid characters.');
             }
-            
+
             this.clearError('email');
             return true;
         } catch (error) {
@@ -131,83 +130,110 @@ import { User } from './user.js';
         }
     }
 
+    // Redirige según el rol del usuario autenticado
+    redirectByRole(rawUser, loggedUser) {
+        const roleValue =
+            loggedUser?.role ??
+            loggedUser?.rol ??
+            rawUser?.role ??
+            rawUser?.rol ??
+            rawUser?.userRole ??
+            rawUser?.type ??
+            '';
+
+        const normalizedRole = String(roleValue).trim().toUpperCase();
+        sessionStorage.setItem('user.role', normalizedRole);
+
+        const roleRoutes = {
+            ADMIN: 'user.html',
+            DOOR: 'donations.html',
+            PACIENTE: 'appointments.html'
+        };
+
+        const destination = roleRoutes[normalizedRole];
+
+        if (!destination) {
+            throw new Error(`(*) Unknown or unsupported user role: "${roleValue || 'none'}".`);
+        }
+
+        window.location.href = destination;
+    }
+
     // Se ejecuta al pulsar "Sign In": valida el formulario, busca el usuario
     // en la BD y, si las credenciales son correctas, lo guarda en sesión y redirige
-    
     async handleSubmit(e) {
-    e.preventDefault();
+        e.preventDefault();
 
-    const isEmailValid = this.validateEmail();
-    const isPasswordValid = this.validatePassword();
+        const isEmailValid = this.validateEmail();
+        const isPasswordValid = this.validatePassword();
 
-    if (!isEmailValid || !isPasswordValid) {
-        return; // Detiene el flujo si hay errores de formato
-    }
-
-    // Crea un User con el email y la contraseña introducidos para compararlos con la BD
-    const user = new User(
-        null, null, null, null,
-        this.emailInput.value.trim(),
-        null, null, null,
-        this.passwordInput.value,
-        null, null
-    );
-
-    try {
-        // Pide al backend la lista de todos los usuarios en formato JSON
-        const response = await fetch('/SignUpSignInApplication/webresources/entities.user', {
-            method: 'GET',
-            headers: { 'Accept': 'application/json' }
-        });
-
-        if (!response.ok) {
-            // El servidor ha respondido con error (no ha devuelto la lista)
-            throw new Error('(*) Server error. Please try again later or contact Customer Support (CAW).');
+        if (!isEmailValid || !isPasswordValid) {
+            return; // Detiene el flujo si hay errores de formato
         }
 
-        // Convierte la respuesta en la lista de usuarios de la base de datos
-        const data = await response.json();
-        // Si solo hay un usuario, el servidor puede devolver un objeto en vez de una lista
-        const users = Array.isArray(data) ? data : [data];
-
-        // Buscar un usuario con el mismo email y la misma contraseña
-        const found = users.find(u =>
-            u.email === user.email && u.password === user.password
+        // Crea un User con el email y la contraseña introducidos para compararlos con la BD
+        const user = new User(
+            null, null, null, null,
+            this.emailInput.value.trim(),
+            null, null, null,
+            this.passwordInput.value,
+            null, null
         );
-        
-        // Si no hay coincidencia, las credenciales son incorrectas
-        if (!found) {
-            throw new Error('The credentials are incorrect or the user is not registered.');
-        }
-        
-        
-        // Convierte el usuario encontrado en un objeto de la clase User
-        // Guarda cada dato del usuario por separado en la sesión
-        // (?? "" evita que los campos vacíos se guarden como el texto "null")
-        const loggedUser = User.fromJSON(found);
-        sessionStorage.setItem("user.id", loggedUser.id);
-        sessionStorage.setItem("user.email", loggedUser.email);
-        sessionStorage.setItem("user.password", loggedUser.password);
-        sessionStorage.setItem("user.firstName", loggedUser.firstName ?? "");
-        sessionStorage.setItem("user.middleInitial", loggedUser.middleInitial ?? "");
-        sessionStorage.setItem("user.lastName", loggedUser.lastName ?? "");
-        sessionStorage.setItem("user.street", loggedUser.street ?? "");
-        sessionStorage.setItem("user.city", loggedUser.city ?? "");
-        sessionStorage.setItem("user.state", loggedUser.state ?? "");
-        sessionStorage.setItem("user.zip", loggedUser.zip ?? "");
-        sessionStorage.setItem("user.phone", loggedUser.phone ?? "");
 
-        // Guarda también el usuario completo en una sola clave
-        sessionStorage.setItem("user", JSON.stringify(loggedUser));
-        
-        // Login correcto: redirige a la página principal
-        window.location.href = 'page4.html';
-        
-    } catch (error) {
-        // Muestra el mensaje en rojo debajo del campo de contraseña
-        this.showError('password', error.message);
+        try {
+            // Pide al backend la lista de todos los usuarios en formato JSON
+            const response = await fetch('/SignUpSignInApplication/webresources/entities.user', {
+                method: 'GET',
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (!response.ok) {
+                // El servidor ha respondido con error (no ha devuelto la lista)
+                throw new Error('(*) Server error. Please try again later or contact Customer Support (CAW).');
+            }
+
+            // Convierte la respuesta en la lista de usuarios de la base de datos
+            const data = await response.json();
+            // Si solo hay un usuario, el servidor puede devolver un objeto en vez de una lista
+            const users = Array.isArray(data) ? data : [data];
+
+            // Buscar un usuario con el mismo email y la misma contraseña
+            const found = users.find(u =>
+                u.email === user.email && u.password === user.password
+            );
+
+            // Si no hay coincidencia, las credenciales son incorrectas
+            if (!found) {
+                throw new Error('The credentials are incorrect or the user is not registered.');
+            }
+
+            // Convierte el usuario encontrado en un objeto de la clase User
+            // Guarda cada dato del usuario por separado en la sesión
+            // (?? "" evita que los campos vacíos se guarden como el texto "null")
+            const loggedUser = User.fromJSON(found);
+            sessionStorage.setItem("user.id", loggedUser.id);
+            sessionStorage.setItem("user.email", loggedUser.email);
+            sessionStorage.setItem("user.password", loggedUser.password);
+            sessionStorage.setItem("user.firstName", loggedUser.firstName ?? "");
+            sessionStorage.setItem("user.middleInitial", loggedUser.middleInitial ?? "");
+            sessionStorage.setItem("user.lastName", loggedUser.lastName ?? "");
+            sessionStorage.setItem("user.street", loggedUser.street ?? "");
+            sessionStorage.setItem("user.city", loggedUser.city ?? "");
+            sessionStorage.setItem("user.state", loggedUser.state ?? "");
+            sessionStorage.setItem("user.zip", loggedUser.zip ?? "");
+            sessionStorage.setItem("user.phone", loggedUser.phone ?? "");
+
+            // Guarda también el usuario completo en una sola clave
+            sessionStorage.setItem("user", JSON.stringify(loggedUser));
+
+            // Login correcto: redirige según el rol
+            this.redirectByRole(found, loggedUser);
+
+        } catch (error) {
+            // Muestra el mensaje en rojo debajo del campo de contraseña
+            this.showError('password', error.message);
+        }
     }
-}
 
     // Botón Cancel: vuelve a la página de inicio (index.html)
     handleCancel(e) {
@@ -215,14 +241,13 @@ import { User } from './user.js';
         e.preventDefault();
         window.location.href = 'index.html';
     }
-    
+
     // Enlace "Sign up": va a la página de registro (page2.html)
     handleSignUp(e) {
         e.preventDefault();
         window.location.href = 'page2.html';
     }
 }
-
 
 // Inicialización
 document.addEventListener('DOMContentLoaded', () => {
