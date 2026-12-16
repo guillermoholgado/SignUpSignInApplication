@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SafeSpace desktop administration dashboard" />
+    <title>SafeSpace | Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/SignUpSignInApplication/html/assets/theme/css/index.css">
+
+  </head>
+  <body>
+    <!-- CSS-only application state -->
+    <input class="state-control" type="checkbox" id="dark-mode" />
+    <input class="state-control" type="checkbox" id="admin-menu" />
+    <input class="state-control" type="radio" name="drawer" id="drawer-closed" checked />
+    <input class="state-control" type="radio" name="drawer" id="drawer-patient" />
+    <input class="state-control" type="radio" name="drawer" id="drawer-therapist" />
+    <input class="state-control" type="radio" name="drawer" id="drawer-donor" />
+    <input class="state-control" type="radio" name="user-filter" id="filter-all" checked />
+    <input class="state-control" type="radio" name="user-filter" id="filter-patient" />
+    <input class="state-control" type="radio" name="user-filter" id="filter-therapist" />
+    <input class="state-control" type="radio" name="user-filter" id="filter-donor" />
+
+    <div class="page-background" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">SafeSpace</a>
+        <nav class="topnav" aria-label="Primary navigation">
+          <a href="index.html" aria-current="page">Users</a>
+          <a href="appointments.html">Appointments</a>
+          <a href="donations.html">Donations</a>
+        </nav>
+        <div class="top-actions">
+          <label class="theme-toggle" for="dark-mode" aria-label="Toggle dark mode">
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2 12h2M20 12h2M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5" /></svg>
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" /></svg>
+          </label>
+          <div class="profile-wrap">
+            <label class="admin-profile" for="admin-menu">
+              <span class="avatar admin-avatar">AS</span>
+              <span><strong>Admin SafeSpace</strong><small>Administrator</small></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+            </label>
+            <div class="profile-menu">
+              <div><strong>Admin SafeSpace</strong><span>admin@safespace.com</span></div>
+              <a class="change-password-link" href="#password-modal">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2M5 10h14v11H5V10Z" /><path d="M12 14v3" /></svg>
+                Change Password
+              </a>
+              <a href="#">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h7v18h-7" /></svg>
+                Log out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="main-view users-view">
+        <div class="page-heading">
+          <div><p>People &amp; access</p><h1>User management</h1><span>Manage your care community staff and supporters in one place.</span></div>
+          <a class="primary-button" id="add-user-link" href="#user-modal">+ New User</a>
+        </div>
+
+        <div class="kpi-grid">
+          <article><span class="kpi-icon lavender"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></svg></span><div><small>Total Users</small><strong>3</strong><span>Patient, therapist &amp; donor</span></div></article>
+          <article><span class="kpi-icon aqua"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.9-8.6a5.5 5.5 0 0 0-.1-7.8Z" /></svg></span><div><small>Active Patients</small><strong>1</strong><span>Carlos A. Ruiz</span></div></article>
+          <article><span class="kpi-icon blue"><svg viewBox="0 0 24 24"><path d="m9 12 2 2 4-4M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></svg></span><div><small>Available Therapists</small><strong>1</strong><span>Laura M. Gomez</span></div></article>
+          <article><span class="kpi-icon gold"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg></span><div><small>Total Donations</small><strong>€50</strong><span>1 completed donation</span></div></article>
+        </div>
+
+        <section class="panel">
+          <header class="panel-heading"><div><h2>User hierarchy</h2><p>All registered users and their subtype details</p></div><button class="outline-button">Export</button></header>
+          <div class="toolbar">
+            <div class="filter-tabs">
+              <label for="filter-all">All Users <span>3</span></label>
+              <label for="filter-patient">Patients <span>1</span></label>
+              <label for="filter-therapist">Therapists <span>1</span></label>
+              <label for="filter-donor">Donors <span>1</span></label>
+            </div>
+            <div class="tools">
+              <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg><input placeholder="Search users..." /></label>
+              <select aria-label="Sort users"><option>Last name</option><option>First name</option><option>Role</option></select>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="user-table">
+              <thead><tr><th>User</th><th>Role</th><th>Contact &amp; Address</th><th>Dynamic Subtype Details</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr class="therapist-row">
+                  <td><label class="person" for="drawer-therapist"><span class="avatar indigo-avatar">LG</span><span><strong>Laura M. Gomez</strong><small>therapist@gmail.com · #1</small></span></label></td>
+                  <td><span class="role therapist">Therapist</span></td>
+                  <td><span class="stack"><strong>600 111 222</strong><small>Calle Mayor 12 · Madrid, Madrid 28013</small></span></td>
+                  <td><div class="details"><span><small>Specialty</small>Terapia Cognitivo-Conductual</span><span><small>License number</small>COL-M-28491</span><span><small>Availability</small><b class="available">Available</b></span></div></td>
+                  <td><div class="actions"><label for="drawer-therapist">View</label><a class="edit-user" data-user-id="1" href="#user-modal">Edit</a><a class="danger" href="#delete-modal">Delete</a></div></td>
+                </tr>
+                <tr class="patient-row">
+                  <td><label class="person" for="drawer-patient"><span class="avatar sage">CR</span><span><strong>Carlos A. Ruiz</strong><small>patient@gmail.com · #2</small></span></label></td>
+                  <td><span class="role patient">Patient</span></td>
+                  <td><span class="stack"><strong>600 333 444</strong><small>Av. Diagonal 450 · Barcelona, Cataluña 08006</small></span></td>
+                  <td><div class="details"><span><small>Birthday</small>Jun 15, 1995</span><span><small>Emergency contact</small>Ana Ruiz</span><span><small>Emergency phone</small>600 999 888</span></div></td>
+                  <td><div class="actions"><label for="drawer-patient">View</label><a class="edit-user" data-user-id="2" href="#user-modal">Edit</a><a class="danger" href="#delete-modal">Delete</a></div></td>
+                </tr>
+                <tr class="donor-row">
+                  <td><label class="person" for="drawer-donor"><span class="avatar amber-avatar">ET</span><span><strong>Elena Torres</strong><small>donor@gmail.com · #3</small></span></label></td>
+                  <td><span class="role donor">Donor</span></td>
+                  <td><span class="stack"><strong>600 555 666</strong><small>Calle Sierpes 8 · Sevilla, Andalucía 41004</small></span></td>
+                  <td><div class="details"><span><small>Donor type</small>Person</span><span><small>Company</small>—</span><span><small>Tax ID</small>12345678Z</span></div></td>
+                  <td><div class="actions"><label for="drawer-donor">View</label><a class="edit-user" data-user-id="3" href="#user-modal">Edit</a><a class="danger" href="#delete-modal">Delete</a></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <footer class="table-footer"><span>Showing <b>3</b> of <b>3</b> users</span><div><button>‹</button><button class="active">1</button><button>›</button></div></footer>
+        </section>
+      </section>
+    </main>
+
+    <!-- CSS-only user detail drawer -->
+    <label class="drawer-overlay" for="drawer-closed"></label>
+    <aside class="detail-drawer">
+      <label class="drawer-close" for="drawer-closed" aria-label="Close drawer">×</label>
+
+      <section class="drawer-state patient-detail">
+        <header><span class="avatar sage">CR</span><div><p>Patient profile</p><h2>Carlos A. Ruiz</h2><small>#2 · patient@gmail.com</small></div></header>
+        <div class="drawer-body">
+          <div class="summary-cards"><article><small>Birthday</small><b>Jun 15, 1995</b></article><article><small>Emergency contact</small><b>Ana Ruiz</b></article><article><small>Emergency phone</small><b>600 999 888</b></article></div>
+          <div class="drawer-section-heading"><div><h3>Appointments</h3><p>Sessions and assigned therapists</p></div><a href="appointments.html#appointment-modal">+ New</a></div>
+          <div class="nested-table"><table><thead><tr><th>ID</th><th>Date / Time</th><th>Status</th><th>Therapist</th><th>Actions</th></tr></thead><tbody>
+            <tr><td class="mono">#1</td><td>Dec 10, 2026 · 10:00 AM<small>60 min</small></td><td><span class="status confirmed">Confirmed</span></td><td><span class="linked-user"><b>Laura M. Gomez</b><small>#1 · therapist@gmail.com · 600 111 222</small></span></td><td><div class="actions"><a href="appointments.html#appointment-modal">Edit</a><a class="danger" href="#delete-modal">Delete</a></div></td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <section class="drawer-state therapist-detail">
+        <header><span class="avatar indigo-avatar">LG</span><div><p>Therapist profile</p><h2>Laura M. Gomez</h2><small>#1 · therapist@gmail.com</small></div></header>
+        <div class="drawer-body">
+          <div class="summary-cards"><article><small>Specialty</small><b>Terapia Cognitivo-Conductual</b></article><article><small>License</small><b>COL-M-28491</b></article><article><small>Availability</small><b class="available">Available</b></article></div>
+          <div class="drawer-section-heading"><div><h3>Appointments</h3><p>Assigned patient sessions</p></div><a href="appointments.html#appointment-modal">+ New</a></div>
+          <div class="nested-table"><table><thead><tr><th>ID</th><th>Date / Time</th><th>Duration</th><th>Status</th><th>Patient</th><th>Actions</th></tr></thead><tbody>
+            <tr><td class="mono">#1</td><td>Dec 10, 2026 · 10:00 AM</td><td>60 min</td><td><span class="status confirmed">Confirmed</span></td><td><span class="linked-user"><b>Carlos A. Ruiz</b><small>#2 · patient@gmail.com · 600 333 444</small></span></td><td><div class="actions"><a href="appointments.html#appointment-modal">Edit</a><a class="danger" href="#delete-modal">Delete</a></div></td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <section class="drawer-state donor-detail">
+        <header><span class="avatar amber-avatar">ET</span><div><p>Donor profile</p><h2>Elena Torres</h2><small>#3 · donor@gmail.com</small></div></header>
+        <div class="drawer-body">
+          <div class="drawer-donation-total"><small>Total donations</small><strong>€50.00</strong><span>1 contribution</span></div>
+          <div class="summary-cards"><article><small>Donor type</small><b>Person</b></article><article><small>Company</small><b>—</b></article><article><small>Tax ID</small><b>12345678Z</b></article></div>
+          <div class="drawer-section-heading"><div><h3>Donations</h3><p>Complete giving history</p></div><a href="donations.html#donation-modal">+ New</a></div>
+          <div class="nested-table"><table><thead><tr><th>ID</th><th>Amount</th><th>Frequency</th><th>Status</th><th>Payment</th><th>Actions</th></tr></thead><tbody>
+            <tr><td class="mono">#1</td><td><b>€50.00</b> EUR</td><td>Monthly</td><td><span class="status completed">Completed</span></td><td>Card</td><td><div class="actions"><a href="donations.html#donation-modal">Edit</a><a class="danger" href="#delete-modal">Delete</a></div></td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="crud-modal" id="user-modal">
+      <a class="modal-backdrop" href="#"></a>
+      <div class="modal-card">
+        <header><div><p>User record</p><h2>Create / Edit User</h2><span>Static form preview. Fields aren’t prefilled and changes aren’t saved.</span></div><a href="#">×</a></header>
+        <form id="user-form">
+          <div class="form-body">
+            <fieldset><legend>Basic information</legend><div class="form-grid three"><label>First name<input id="user-first-name" name="firstName" placeholder="First name" /></label><label>Middle initial<input id="user-middle-initial" name="middleInitial" maxlength="1" placeholder="M" /></label><label>Last name<input id="user-last-name" name="lastName" placeholder="Last name" /></label></div><div class="form-grid two"><label>Email<input id="user-email" name="email" type="email" placeholder="name@example.com" /></label><label>Phone<input id="user-phone" name="phone" type="tel" placeholder="(000) 000-0000" /></label></div></fieldset>
+            <fieldset><legend>Address</legend><label>Street<input id="user-street" name="street" placeholder="Street address" /></label><div class="form-grid three"><label>City<input id="user-city" name="city" /></label><label>State<input id="user-state" name="state" /></label><label>ZIP<input id="user-zip" name="zip" /></label></div></fieldset>
+            <fieldset><legend>Role</legend><label>Role<select name="role"><option>Patient</option><option>Therapist</option><option>Donor</option></select></label></fieldset>
+          </div>
+          <footer><a href="#">Close</a></footer>
+        </form>
+      </div>
+    </section>
+
+    <section class="crud-modal" id="delete-modal">
+      <a class="modal-backdrop" href="#"></a>
+      <div class="modal-card delete-card">
+        <header><div><p>Confirm deletion</p><h2>Delete this record?</h2><span>This action cannot be undone.</span></div><a href="#">×</a></header>
+        <footer><a href="#">Cancel</a><button class="delete-button" type="button">Delete Record</button></footer>
+      </div>
+    </section>
+
+    <section class="crud-modal" id="password-modal">
+      <a class="modal-backdrop" href="#"></a>
+      <div class="modal-card compact password-card">
+        <header>
+          <div><p>Account security</p><h2>Change Password</h2><span>Choose a strong password for your administrator account.</span></div>
+          <a href="#">×</a>
+        </header>
+        <form>
+          <div class="form-body">
+            <label>Current password<input type="password" autocomplete="current-password" placeholder="Enter current password" /></label>
+            <label>New password<input type="password" autocomplete="new-password" placeholder="At least 8 characters" /></label>
+            <label>Confirm new password<input type="password" autocomplete="new-password" placeholder="Repeat new password" /></label>
+            <div class="password-guidance">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
+              <span><strong>Password requirements</strong><small>Use 8 or more characters with a mix of letters, numbers, and symbols.</small></span>
+            </div>
+          </div>
+          <footer><a href="#">Cancel</a><button type="button">Update Password</button></footer>
+        </form>
+      </div>
+    </section>
+  </body>
+</html>

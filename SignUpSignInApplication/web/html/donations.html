@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SafeSpace desktop administration dashboard" />
+    <title>SafeSpace | Donations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/index.css" />
+  </head>
+  <body>
+    <!-- CSS-only application state -->
+    <input class="state-control" type="checkbox" id="dark-mode" />
+    <input class="state-control" type="checkbox" id="admin-menu" />
+
+    <div class="page-background" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">SafeSpace</a>
+        <nav class="topnav" aria-label="Primary navigation">
+          <a href="index.html">Users</a>
+          <a href="appointments.html">Appointments</a>
+          <a href="donations.html" aria-current="page">Donations</a>
+        </nav>
+        <div class="top-actions">
+          <label class="theme-toggle" for="dark-mode" aria-label="Toggle dark mode">
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2 12h2M20 12h2M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5" /></svg>
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" /></svg>
+          </label>
+          <div class="profile-wrap">
+            <label class="admin-profile" for="admin-menu">
+              <span class="avatar admin-avatar">AS</span>
+              <span><strong>Admin SafeSpace</strong><small>Administrator</small></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+            </label>
+            <div class="profile-menu">
+              <div><strong>Admin SafeSpace</strong><span>admin@safespace.com</span></div>
+              <a class="change-password-link" href="#password-modal">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2M5 10h14v11H5V10Z" /><path d="M12 14v3" /></svg>
+                Change Password
+              </a>
+              <a href="#">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h7v18h-7" /></svg>
+                Log out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="main-view donations-view">
+        <div class="page-heading">
+          <div><p>Giving &amp; support</p><h1>Donations</h1><span>Track donors, contribution history, and funds collected.</span></div>
+          <div class="heading-actions">
+            <a class="statement-button" href="#statement-modal">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16h16V8l-6-6Z" /><path d="M14 2v6h6M12 11v7M9 15l3 3 3-3" /></svg>
+              Statement Preview
+            </a>
+            <a class="primary-button" href="#donation-modal">+ New Donation</a>
+          </div>
+        </div>
+        <article class="donation-total">
+          <span class="kpi-icon aqua"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg></span>
+          <div><small>Total donations collected</small><strong>€50.00 EUR</strong><span>Across 1 recorded contribution</span></div>
+          <svg class="chart" viewBox="0 0 170 55"><path d="M2 48c17-12 27-5 43-15s22-19 38-10 26 15 42 2 25-8 43-21" /></svg>
+        </article>
+        <section class="panel">
+          <header class="panel-heading"><div><h2>Donors &amp; donations</h2><p>Complete giving history with linked donors</p></div><span class="count-pill">1 donation</span></header>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Donor</th><th>Donation ID</th><th>Amount</th><th>Frequency</th><th>Status</th><th>Payment Method</th><th>Created At</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td><span class="linked-user"><b>Elena Torres</b><small>#3 · Person · Tax ID 12345678Z</small></span></td><td class="mono">#1</td><td><span class="currency-amount"><b>€50.00 EUR</b></span></td><td>Monthly</td><td><span class="status completed">Completed</span></td><td>Card</td><td>Database generated</td><td><div class="actions"><a href="#donation-modal">Edit</a><a class="danger" href="#delete-modal">Delete</a></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <section class="crud-modal" id="donation-modal">
+      <a class="modal-backdrop" href="#"></a>
+      <div class="modal-card compact">
+        <header><div><p>Donation record</p><h2>Create / Edit Donation</h2><span>Record a contribution and payment details</span></div><a href="#">×</a></header>
+        <form><div class="form-body">
+          <label>Donor<select><option>Elena Torres (#3)</option></select></label>
+          <div class="form-grid two"><label>Amount<input type="number" value="50" /></label><label>Currency<select><option selected>EUR</option><option>USD</option></select></label></div>
+          <div class="form-grid two"><label>Frequency<select><option>Monthly</option><option>One-time</option><option>Quarterly</option><option>Annually</option></select></label><label>Status<select><option>Completed</option><option>Pending</option><option>Failed</option><option>Refunded</option></select></label></div>
+          <div class="form-grid two"><label>Payment method<input value="Card" /></label><label>Created at<input type="datetime-local" /></label></div>
+        </div><footer><a href="#">Cancel</a><button type="button">Save Donation</button></footer></form>
+      </div>
+    </section>
+
+    <section class="crud-modal" id="delete-modal">
+      <a class="modal-backdrop" href="#"></a>
+      <div class="modal-card delete-card">
+        <header><div><p>Confirm deletion</p><h2>Delete this record?</h2><span>This action cannot be undone.</span></div><a href="#">×</a></header>
+        <footer><a href="#">Cancel</a><button class="delete-button" type="button">Delete Record</button></footer>
+      </div>
+    </section>
+
+    <section class="crud-modal" id="password-modal">
+      <a class="modal-backdrop" href="#"></a>
+      <div class="modal-card compact password-card">
+        <header>
+          <div><p>Account security</p><h2>Change Password</h2><span>Choose a strong password for your administrator account.</span></div>
+          <a href="#">×</a>
+        </header>
+        <form>
+          <div class="form-body">
+            <label>Current password<input type="password" autocomplete="current-password" placeholder="Enter current password" /></label>
+            <label>New password<input type="password" autocomplete="new-password" placeholder="At least 8 characters" /></label>
+            <label>Confirm new password<input type="password" autocomplete="new-password" placeholder="Repeat new password" /></label>
+            <div class="password-guidance">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
+              <span><strong>Password requirements</strong><small>Use 8 or more characters with a mix of letters, numbers, and symbols.</small></span>
+            </div>
+          </div>
+          <footer><a href="#">Cancel</a><button type="button">Update Password</button></footer>
+        </form>
+      </div>
+    </section>
+
+    <section class="crud-modal" id="statement-modal">
+      <a class="modal-backdrop" href="#"></a>
+      <div class="modal-card statement-card">
+        <header>
+          <div><p>Financial reporting</p><h2>Financial Statement Preview</h2><span>Consolidated donation activity across currencies</span></div>
+          <a href="#">×</a>
+        </header>
+        <div class="statement-body">
+          <div class="statement-meta">
+            <span><small>Statement date</small><strong>December 10, 2026</strong></span>
+            <span><small>Base currency</small><strong>EUR</strong></span>
+            <span><small>Reporting period</small><strong>All time</strong></span>
+          </div>
+          <section class="statement-section">
+            <div class="statement-heading"><div><h3>Breakdown by currency</h3><p>Original transaction values</p></div><span>1 contribution</span></div>
+            <div class="currency-breakdown">
+              <article><span class="currency-mark">€</span><div><small>Euro</small><strong>€50.00 EUR</strong></div><b>100%</b></article>
+              <article><span class="currency-mark">$</span><div><small>US Dollar</small><strong>$0.00 USD</strong></div><b>0%</b></article>
+              <article><span class="currency-mark">£</span><div><small>British Pound</small><strong>£0.00 GBP</strong></div><b>0%</b></article>
+            </div>
+          </section>
+          <div class="statement-total"><span><small>Total consolidated amount</small><b>Base: EUR</b></span><strong>€50.00</strong></div>
+          <p class="statement-note">Static preview in EUR. No exchange rates are applied.</p>
+        </div>
+        <footer><a href="#">Close</a></footer>
+      </div>
+    </section>
+  </body>
+</html>

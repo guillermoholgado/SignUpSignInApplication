@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SafeSpace desktop administration dashboard" />
+    <title>SafeSpace | Appointments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/index.css" />
+  </head>
+  <body>
+    <!-- CSS-only application state -->
+    <input class="state-control" type="checkbox" id="dark-mode" />
+    <input class="state-control" type="checkbox" id="admin-menu" />
+
+    <div class="page-background" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">SafeSpace</a>
+        <nav class="topnav" aria-label="Primary navigation">
+          <a href="index.html">Users</a>
+          <a href="appointments.html" aria-current="page">Appointments</a>
+          <a href="donations.html">Donations</a>
+        </nav>
+        <div class="top-actions">
+          <label class="theme-toggle" for="dark-mode" aria-label="Toggle dark mode">
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2 12h2M20 12h2M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5" /></svg>
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" /></svg>
+          </label>
+          <div class="profile-wrap">
+            <label class="admin-profile" for="admin-menu">
+              <span class="avatar admin-avatar">AS</span>
+              <span><strong>Admin SafeSpace</strong><small>Administrator</small></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+            </label>
+            <div class="profile-menu">
+              <div><strong>Admin SafeSpace</strong><span>admin@safespace.com</span></div>
+              <a class="change-password-link" href="#password-modal">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2M5 10h14v11H5V10Z" /><path d="M12 14v3" /></svg>
+                Change Password
+              </a>
+              <a href="#">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h7v18h-7" /></svg>
+                Log out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="main-view appointments-view">
+        <div class="page-heading">
+          <div><p>Care schedule</p><h1>Appointments</h1><span>Review all sessions and assigned patients and therapists.</span></div>
+          <a class="primary-button" href="#appointment-modal">+ New Appointment</a>
+        </div>
+        <div class="summary-row">
+          <article><small>Total appointments</small><strong>1</strong><span>Across all therapists</span></article>
+          <article><small>Upcoming sessions</small><strong>1</strong><span>Confirmed appointment</span></article>
+        </div>
+        <section class="panel">
+          <header class="panel-heading"><div><h2>All appointments</h2><p>Complete appointment records with linked users</p></div><span class="count-pill">1 record</span></header>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>ID</th><th>Date &amp; Time</th><th>Duration</th><th>Status</th><th>Patient</th><th>Therapist</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">#1</td><td><b>Dec 10, 2026</b><small>10:00 AM</small></td><td>60 min</td><td><span class="status confirmed">Confirmed</span></td><td><span class="linked-user"><b>Carlos A. Ruiz</b><small>#2 · patient@gmail.com · 600 333 444</small></span></td><td><span class="linked-user"><b>Laura M. Gomez</b><small>#1 · therapist@gmail.com · 600 111 222</small></span></td><td><div class="actions"><a href="#appointment-modal">Edit</a><a class="danger" href="#delete-modal">Delete</a></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <section class="crud-modal" id="appointment-modal">
+      <a class="modal-backdrop" href="#"></a>
+      <div class="modal-card compact">
+        <header><div><p>Appointment record</p><h2>Create / Edit Appointment</h2><span>Assign a patient and therapist to a session</span></div><a href="#">×</a></header>
+        <form><div class="form-body">
+          <div class="form-grid two"><label>Patient<select><option>Carlos A. Ruiz (#2)</option></select></label><label>Therapist<select><option>Laura M. Gomez (#1)</option></select></label></div>
+          <div class="form-grid two"><label>Date<input type="date" value="2026-12-10" /></label><label>Time<input type="time" value="10:00" /></label></div>
+          <div class="form-grid two"><label>Duration (minutes)<input type="number" value="60" /></label><label>Status<select><option>Confirmed</option><option>Scheduled</option><option>Completed</option><option>Cancelled</option></select></label></div>
+        </div><footer><a href="#">Cancel</a><button type="button">Save Appointment</button></footer></form>
+      </div>
+    </section>
+
+    <section class="crud-modal" id="delete-modal">
+      <a class="modal-backdrop" href="#"></a>
+      <div class="modal-card delete-card">
+        <header><div><p>Confirm deletion</p><h2>Delete this record?</h2><span>This action cannot be undone.</span></div><a href="#">×</a></header>
+        <footer><a href="#">Cancel</a><button class="delete-button" type="button">Delete Record</button></footer>
+      </div>
+    </section>
+
+    <section class="crud-modal" id="password-modal">
+      <a class="modal-backdrop" href="#"></a>
+      <div class="modal-card compact password-card">
+        <header>
+          <div><p>Account security</p><h2>Change Password</h2><span>Choose a strong password for your administrator account.</span></div>
+          <a href="#">×</a>
+        </header>
+        <form>
+          <div class="form-body">
+            <label>Current password<input type="password" autocomplete="current-password" placeholder="Enter current password" /></label>
+            <label>New password<input type="password" autocomplete="new-password" placeholder="At least 8 characters" /></label>
+            <label>Confirm new password<input type="password" autocomplete="new-password" placeholder="Repeat new password" /></label>
+            <div class="password-guidance">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
+              <span><strong>Password requirements</strong><small>Use 8 or more characters with a mix of letters, numbers, and symbols.</small></span>
+            </div>
+          </div>
+          <footer><a href="#">Cancel</a><button type="button">Update Password</button></footer>
+        </form>
+      </div>
+    </section>
+  </body>
+</html>
