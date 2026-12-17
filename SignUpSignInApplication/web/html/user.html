@@ -91,7 +91,7 @@
           <div class="table-scroll">
             <table class="user-table">
               <thead><tr><th>User</th><th>Role</th><th>Contact &amp; Address</th><th>Dynamic Subtype Details</th><th>Actions</th></tr></thead>
-              <tbody id="users-tbody"></tbody>
+              <tbody id="userDataContainer"></tbody>
             </table>
           </div>
           <footer class="table-footer"><span>Showing <b>0</b> of <b>0</b> users</span><div><button type="button">‹</button><button class="active" type="button">1</button><button type="button">›</button></div></footer>
@@ -154,17 +154,22 @@
         <form id="user-form">
           <div class="form-body">
             <fieldset>
-              <legend>Basic information</legend>
-              <div class="form-grid three">
-                <label>First name<input id="user-first-name" name="firstName" placeholder="First name" /></label>
-                <label>Middle initial<input id="user-middle-initial" name="middleInitial" maxlength="1" placeholder="M" /></label>
-                <label>Last name<input id="user-last-name" name="lastName" placeholder="Last name" /></label>
-              </div>
-              <div class="form-grid two">
-                <label>Email<input id="user-email" name="email" type="email" placeholder="name@example.com" /></label>
-                <label>Phone<input id="user-phone" name="phone" type="tel" placeholder="(000) 000-0000" /></label>
-              </div>
+                <legend>Basic information</legend>
+                <div class="form-grid three">
+                  <label>First name<input id="user-first-name" name="firstName" placeholder="First name" /></label>
+                  <label>Middle initial<input id="user-middle-initial" name="middleInitial" maxlength="1" placeholder="M" /></label>
+                  <label>Last name<input id="user-last-name" name="lastName" placeholder="Last name" /></label>
+                </div>
+                <div class="form-grid three">
+                  <label>Email<input id="user-email" name="email" type="email" placeholder="name@example.com" /></label>
+                  <label>Phone<input id="user-phone" name="phone" type="tel" placeholder="(000) 000-0000" /></label>
+                  <div class="form-grid two">
+                    <label>Password<input id="user-password" name="password" type="password" autocomplete="new-password" placeholder="Enter password" /></label>
+                    <label>Confirm password<input id="user-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Confirm password" /></label>
+                  </div>
+                </div>
             </fieldset>
+
             <fieldset>
               <legend>Address</legend>
               <label>Street<input id="user-street" name="street" placeholder="Street address" /></label>
