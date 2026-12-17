@@ -8,8 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/SignUpSignInApplication/html/assets/theme/css/index.css">
-
+    <link rel="stylesheet" href="/SignUpSignInApplication/html/assets/theme/css/index.css" />
   </head>
   <body>
     <!-- CSS-only application state -->
@@ -30,7 +29,7 @@
       <div class="topbar-inner">
         <a class="brand" href="index.html">SafeSpace</a>
         <nav class="topnav" aria-label="Primary navigation">
-          <a href="index.html" aria-current="page">Users</a>
+          <a href="user.html" aria-current="page">Users</a>
           <a href="appointments.html">Appointments</a>
           <a href="donations.html">Donations</a>
         </nav>
@@ -51,7 +50,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2M5 10h14v11H5V10Z" /><path d="M12 14v3" /></svg>
                 Change Password
               </a>
-              <a href="#">
+              <a href="index.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h7v18h-7" /></svg>
                 Log out
               </a>
@@ -76,7 +75,7 @@
         </div>
 
         <section class="panel">
-          <header class="panel-heading"><div><h2>User hierarchy</h2><p>All registered users and their subtype details</p></div><button class="outline-button">Export</button></header>
+          <header class="panel-heading"><div><h2>User hierarchy</h2><p>All registered users and their subtype details</p></div><button class="outline-button" type="button">Export</button></header>
           <div class="toolbar">
             <div class="filter-tabs">
               <label for="filter-all">All Users <span>3</span></label>
@@ -92,32 +91,10 @@
           <div class="table-scroll">
             <table class="user-table">
               <thead><tr><th>User</th><th>Role</th><th>Contact &amp; Address</th><th>Dynamic Subtype Details</th><th>Actions</th></tr></thead>
-              <tbody>
-                <tr class="therapist-row">
-                  <td><label class="person" for="drawer-therapist"><span class="avatar indigo-avatar">LG</span><span><strong>Laura M. Gomez</strong><small>therapist@gmail.com · #1</small></span></label></td>
-                  <td><span class="role therapist">Therapist</span></td>
-                  <td><span class="stack"><strong>600 111 222</strong><small>Calle Mayor 12 · Madrid, Madrid 28013</small></span></td>
-                  <td><div class="details"><span><small>Specialty</small>Terapia Cognitivo-Conductual</span><span><small>License number</small>COL-M-28491</span><span><small>Availability</small><b class="available">Available</b></span></div></td>
-                  <td><div class="actions"><label for="drawer-therapist">View</label><a class="edit-user" data-user-id="1" href="#user-modal">Edit</a><a class="danger" href="#delete-modal">Delete</a></div></td>
-                </tr>
-                <tr class="patient-row">
-                  <td><label class="person" for="drawer-patient"><span class="avatar sage">CR</span><span><strong>Carlos A. Ruiz</strong><small>patient@gmail.com · #2</small></span></label></td>
-                  <td><span class="role patient">Patient</span></td>
-                  <td><span class="stack"><strong>600 333 444</strong><small>Av. Diagonal 450 · Barcelona, Cataluña 08006</small></span></td>
-                  <td><div class="details"><span><small>Birthday</small>Jun 15, 1995</span><span><small>Emergency contact</small>Ana Ruiz</span><span><small>Emergency phone</small>600 999 888</span></div></td>
-                  <td><div class="actions"><label for="drawer-patient">View</label><a class="edit-user" data-user-id="2" href="#user-modal">Edit</a><a class="danger" href="#delete-modal">Delete</a></div></td>
-                </tr>
-                <tr class="donor-row">
-                  <td><label class="person" for="drawer-donor"><span class="avatar amber-avatar">ET</span><span><strong>Elena Torres</strong><small>donor@gmail.com · #3</small></span></label></td>
-                  <td><span class="role donor">Donor</span></td>
-                  <td><span class="stack"><strong>600 555 666</strong><small>Calle Sierpes 8 · Sevilla, Andalucía 41004</small></span></td>
-                  <td><div class="details"><span><small>Donor type</small>Person</span><span><small>Company</small>—</span><span><small>Tax ID</small>12345678Z</span></div></td>
-                  <td><div class="actions"><label for="drawer-donor">View</label><a class="edit-user" data-user-id="3" href="#user-modal">Edit</a><a class="danger" href="#delete-modal">Delete</a></div></td>
-                </tr>
-              </tbody>
+              <tbody id="users-tbody"></tbody>
             </table>
           </div>
-          <footer class="table-footer"><span>Showing <b>3</b> of <b>3</b> users</span><div><button>‹</button><button class="active">1</button><button>›</button></div></footer>
+          <footer class="table-footer"><span>Showing <b>0</b> of <b>0</b> users</span><div><button type="button">‹</button><button class="active" type="button">1</button><button type="button">›</button></div></footer>
         </section>
       </section>
     </main>
@@ -162,17 +139,56 @@
       </section>
     </aside>
 
+    <!-- Modal Crear / Editar Usuario -->
     <section class="crud-modal" id="user-modal">
       <a class="modal-backdrop" href="#"></a>
       <div class="modal-card">
-        <header><div><p>User record</p><h2>Create / Edit User</h2><span>Static form preview. Fields aren’t prefilled and changes aren’t saved.</span></div><a href="#">×</a></header>
+        <header>
+          <div>
+            <p>User record</p>
+            <h2>Create / Edit User</h2>
+            <span>Fill in the user details and click Add User to save.</span>
+          </div>
+          <a href="#">×</a>
+        </header>
         <form id="user-form">
           <div class="form-body">
-            <fieldset><legend>Basic information</legend><div class="form-grid three"><label>First name<input id="user-first-name" name="firstName" placeholder="First name" /></label><label>Middle initial<input id="user-middle-initial" name="middleInitial" maxlength="1" placeholder="M" /></label><label>Last name<input id="user-last-name" name="lastName" placeholder="Last name" /></label></div><div class="form-grid two"><label>Email<input id="user-email" name="email" type="email" placeholder="name@example.com" /></label><label>Phone<input id="user-phone" name="phone" type="tel" placeholder="(000) 000-0000" /></label></div></fieldset>
-            <fieldset><legend>Address</legend><label>Street<input id="user-street" name="street" placeholder="Street address" /></label><div class="form-grid three"><label>City<input id="user-city" name="city" /></label><label>State<input id="user-state" name="state" /></label><label>ZIP<input id="user-zip" name="zip" /></label></div></fieldset>
-            <fieldset><legend>Role</legend><label>Role<select name="role"><option>Patient</option><option>Therapist</option><option>Donor</option></select></label></fieldset>
+            <fieldset>
+              <legend>Basic information</legend>
+              <div class="form-grid three">
+                <label>First name<input id="user-first-name" name="firstName" placeholder="First name" /></label>
+                <label>Middle initial<input id="user-middle-initial" name="middleInitial" maxlength="1" placeholder="M" /></label>
+                <label>Last name<input id="user-last-name" name="lastName" placeholder="Last name" /></label>
+              </div>
+              <div class="form-grid two">
+                <label>Email<input id="user-email" name="email" type="email" placeholder="name@example.com" /></label>
+                <label>Phone<input id="user-phone" name="phone" type="tel" placeholder="(000) 000-0000" /></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Address</legend>
+              <label>Street<input id="user-street" name="street" placeholder="Street address" /></label>
+              <div class="form-grid three">
+                <label>City<input id="user-city" name="city" /></label>
+                <label>State<input id="user-state" name="state" /></label>
+                <label>ZIP<input id="user-zip" name="zip" /></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Role</legend>
+              <label>Role
+                <select id="user-role" name="role">
+                  <option value="Patient">Patient</option>
+                  <option value="Therapist">Therapist</option>
+                  <option value="Donor">Donor</option>
+                </select>
+              </label>
+            </fieldset>
           </div>
-          <footer><a href="#">Close</a></footer>
+          <footer>
+            <a href="#">Close</a>
+            <button type="submit" id="save-user-btn" class="primary-button">Add User</button>
+          </footer>
         </form>
       </div>
     </section>
@@ -206,5 +222,6 @@
         </form>
       </div>
     </section>
+    <script type="module" src="/SignUpSignInApplication/js/userController.js"></script>
   </body>
 </html>
