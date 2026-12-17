@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./src/index.css" />
+    <link rel="stylesheet" href="/SignUpSignInApplication/html/assets/theme/css/index.css" />
   </head>
   <body>
     <!-- CSS-only application state -->
@@ -74,8 +74,8 @@
           <div class="table-scroll">
             <table class="data-table">
               <thead><tr><th>Donor</th><th>Donation ID</th><th>Amount</th><th>Frequency</th><th>Status</th><th>Payment Method</th><th>Created At</th><th>Actions</th></tr></thead>
-              <tbody>
-                <tr><td><span class="linked-user"><b>Elena Torres</b><small>#3 · Person · Tax ID 12345678Z</small></span></td><td class="mono">#1</td><td><span class="currency-amount"><b>€50.00 EUR</b></span></td><td>Monthly</td><td><span class="status completed">Completed</span></td><td>Card</td><td>Database generated</td><td><div class="actions"><a href="#donation-modal">Edit</a><a class="danger" href="#delete-modal">Delete</a></div></td></tr>
+              <tbody id="donations-tbody">
+                  
               </tbody>
             </table>
           </div>
@@ -153,5 +153,6 @@
         <footer><a href="#">Close</a></footer>
       </div>
     </section>
+    <script type="module" src="/SignUpSignInApplication/js/donationsPageController.js"></script>
   </body>
 </html>
